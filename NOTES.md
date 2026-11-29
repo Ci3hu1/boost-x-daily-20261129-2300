@@ -36,12 +36,22 @@ summed; views break exact ties; replies move nothing.
 
 ### Tests
 
-30 Nov 2026, Node v24.22.1, `npm test`: (result recorded below after the run).
+30 Nov 2026, Node v24.22.1, `npm test`: 10 passed, 0 failed.
+Also verified by hand: `main.ts` run against the repo's own stand-in
+`POSTS.json` exits 1 with "not an X post address" (on purpose).
 
 ### Kit check (fresh kit, ~/workspace/tools/makefun/boost-x-daily-20261129-2300-kit/)
 
-(Result recorded below after the run. transcripts_present is EXPECTED to
-fail until the top-level agent bundles after this run — noted, not faked.)
+Run 30 Nov ~06:55 WIB against commit 9448615: **4 passed, 1 failed,
+15 skipped, 5 checked at submission.** Passes: competition_open,
+snapshot (10 files, 27,061 bytes), license_osi (MIT), entrypoint
+(main.ts selects node22). The single FAIL is `transcripts_present`
+(no bundle yet — the bundle is built by the top-level agent once this
+subagent run completes; bundle --dry-run was not run, and no bundle
+was faked). The 5 at-submission checks (repo_public, repo_owner,
+repo_created_after_open, commit_in_repo, duplicate_snapshot) are
+resolved at submit time. No local grade exists for this competition
+(RULES.txt: the server grades every entry).
 
 ### Pool posts (verified via FxTwitter public read, 30 Nov ~06:40 WIB)
 
@@ -82,7 +92,13 @@ repost, not a reply to another account.
 ### Repo
 
 - https://github.com/Ci3hu1/boost-x-daily-20261129-2300
-- (Commit sha + push verification recorded below after the run.)
+- Commit 9448615489629c7afaedc072d21bda5039a3c9d3 ("v1: boost-X entry
+  skeleton (main.ts, POSTS.json stand-in, tests, drafts)"), branch main,
+  pushed and verified via `git ls-remote` (HEAD = 9448615). Repo created
+  30 Nov ~06:5x WIB, after the 29 Nov 23:00 UTC opening. (NOTES.md
+  results section committed + pushed as a second commit after the kit
+  check; sha recorded in the repo log.)
+- Repo About: description set, homepage = bounty page (via gh create).
 - Node v24.22.1 on PATH; gh CLI logged in as Ci3hu1.
 - X account @ci3hu1 public, posts by Joni himself.
 
